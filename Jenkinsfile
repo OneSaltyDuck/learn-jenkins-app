@@ -41,7 +41,7 @@ pipeline {
                 }
             }
             steps {
-                # & makes command run in background
+                /* & makes command run in background */
                 sh '''
                     npm install serve
                     node_modules/.bin/serve -s build &
