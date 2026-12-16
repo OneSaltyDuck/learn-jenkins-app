@@ -43,7 +43,7 @@ pipeline {
             steps {
                 # & makes command run in background
                 sh '''
-                    npm install -g serve
+                    npm install serve
                     node_modules/.bin/serve -s build &
                     sleep 10
                     npm playwright test
