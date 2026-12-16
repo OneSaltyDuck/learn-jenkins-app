@@ -33,6 +33,21 @@ pipeline {
                 '''
             }
         }
+                stage('E2E'){
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.66.0-noble'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh '''
+                    npm install -g serve
+                    node_modules/.bin/serve -s build
+                    npm playwright test
+                '''
+            }
+        }
     }
     post {
         always {
