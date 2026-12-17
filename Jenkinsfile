@@ -67,11 +67,10 @@ pipeline {
             }
             steps {
                 sh '''
-                    npm install -netlify-cli
-                    npx netlify --version
+                    npx --yes netlify-cli --version
                     echo "Deploying to prod with site id $NETLIFY_SITE_ID"
-                    node_modules/.bin/netlify status
-                    node_modules/.bin/netlify deploy --dir=build --prod
+                    npx --yes netlify-cli status
+                    npx --yes netlify-cli deploy --dir=build --prod
                 '''
             }
         }
