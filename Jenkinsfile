@@ -70,7 +70,7 @@ pipeline {
                     npx --yes netlify-cli --version
                     echo "Deploying to prod with site id $NETLIFY_SITE_ID"
                     npx --yes netlify-cli status
-                    npx --yes netlify-cli deploy --dir=build --prod
+                    npx --yes netlify-cli deploy --dir=build --prod --no-build
                 '''
             }
         }
