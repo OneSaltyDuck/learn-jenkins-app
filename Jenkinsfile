@@ -67,7 +67,7 @@ pipeline {
             steps {
                 sh '''
                     npm install -netlify-cli
-                    netlify --version
+                    npx netlify --version
                     echo "Deploying to prod with site id $NETLIFY_SITE_ID"
                 '''
             }
