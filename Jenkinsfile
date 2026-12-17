@@ -2,7 +2,7 @@ pipeline {
     agent any
     environment {
         NETLIFY_SITE_ID = '717c434c-d19d-4dc5-86e1-45ab09259a44'
-        nNETLIFY_pat = credentials('netlify_pat')
+        NETLIFY_AUTH_TOKEN = credentials('netlify_pat')
     }
     stages {
         stage('Build') {
