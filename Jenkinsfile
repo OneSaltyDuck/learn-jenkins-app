@@ -74,8 +74,27 @@ pipeline {
                 '''
             }
         }
-        
+        stage('E2E Prod'){
+                agent {
+                    docker {
+                        image 'mcr.microsoft.com/playwright:v1.49.1-noble'
+                        reuseNode true
+                    }
+                }
+                environment {
+                    CI_ENVIRONMENT_URL = 'https://profound-lollipop-056291.netlify.app'
+                }
+                steps {
+                    /* & makes command run in background */
+                    sh '''
+                        node_modules/.bin/serve -s build &
+                        sleep 10
+                        npx playwright test --reporter=html
+                    '''
+                }
+            }
     }
+         
     post {
         always {
             junit 'jest-results/junit.xml'
