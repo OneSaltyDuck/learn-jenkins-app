@@ -1,6 +1,8 @@
 pipeline {
     agent any
-
+    environment {
+        NETLIFY_SITE_ID = '717c434c-d19d-4dc5-86e1-45ab09259a44'
+    }
     stages {
         stage('Build') {
             agent {
@@ -65,7 +67,8 @@ pipeline {
             steps {
                 sh '''
                     npm install -netlify-cli
-                    node_modules/.bin/netlify --version
+                    netlify --version
+                    echo "Deploying to prod with site id $NETLIFY_SITE_ID"
                 '''
             }
         }
